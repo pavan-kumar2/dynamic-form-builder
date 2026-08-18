@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { DynamicFormsComponent } from './components/dynamic-forms.component/dynamic-forms.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [DynamicFormsComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

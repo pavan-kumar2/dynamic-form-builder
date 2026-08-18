@@ -1,0 +1,288 @@
+[
+  {
+    "id": 1,
+    "type": "text",
+    "label": "Full Name",
+    "key": "fullName",
+    "placeholder": "Enter your full name",
+    "required": true,
+    "minLength": 3,
+    "maxLength": 50,
+    "regexPattern": "^[A-Za-z ]+$"
+  },
+  {
+    "id": 2,
+    "type": "number",
+    "label": "Age",
+    "key": "age",
+    "placeholder": "Enter your age",
+    "required": true,
+    "min": 18,
+    "max": 100
+  },
+  {
+    "id": 3,
+    "type": "dropdown",
+    "label": "Gender",
+    "key": "gender",
+    "required": true,
+    "options": [
+      {
+        "label": "Male",
+        "value": "male"
+      },
+      {
+        "label": "Female",
+        "value": "female"
+      },
+      {
+        "label": "Other",
+        "value": "other"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "type": "radio",
+    "label": "Are you employed?",
+    "key": "isEmployed",
+    "required": true,
+    "options": [
+      {
+        "label": "Yes",
+        "value": "yes"
+      },
+      {
+        "label": "No",
+        "value": "no"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "type": "text",
+    "label": "Company Name",
+    "key": "companyName",
+    "placeholder": "Enter your company name",
+    "required": true,
+    "visibleWhen": {
+      "questionId": 4,
+      "value": "yes"
+    },
+    "minLength": 3,
+    "maxLength": 100
+  },
+  {
+    "id": 6,
+    "type": "dropdown",
+    "label": "Years of Experience",
+    "key": "experience",
+    "required": true,
+    "visibleWhen": {
+      "questionId": 4,
+      "value": "yes"
+    },
+    "options": [
+      {
+        "label": "0 - 1 Years",
+        "value": "0-1"
+      },
+      {
+        "label": "2 - 5 Years",
+        "value": "2-5"
+      },
+      {
+        "label": "5+ Years",
+        "value": "5+"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "type": "checkbox",
+    "label": "Medical Conditions",
+    "key": "medicalConditions",
+    "required": true,
+    "minSelection": 1,
+    "options": [
+      {
+        "label": "Diabetes",
+        "value": "diabetes"
+      },
+      {
+        "label": "Hypertension",
+        "value": "hypertension"
+      },
+      {
+        "label": "Heart Disease",
+        "value": "heartDisease"
+      },
+      {
+        "label": "Asthma",
+        "value": "asthma"
+      },
+      {
+        "label": "None",
+        "value": "none"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "type": "text",
+    "label": "Email Address",
+    "key": "email",
+    "placeholder": "Enter your email address",
+    "required": true,
+    "regexPattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+  },
+  {
+    "id": 9,
+    "type": "text",
+    "label": "Mobile Number",
+    "key": "mobileNumber",
+    "placeholder": "Enter your mobile number",
+    "required": true,
+    "regexPattern": "^[6-9][0-9]{9}$"
+  },
+  {
+    "id": 10,
+    "type": "number",
+    "label": "Height (cm)",
+    "key": "height",
+    "placeholder": "Enter your height",
+    "required": true,
+    "min": 100,
+    "max": 250
+  },
+  {
+    "id": 11,
+    "type": "number",
+    "label": "Weight (kg)",
+    "key": "weight",
+    "placeholder": "Enter your weight",
+    "required": true,
+    "min": 20,
+    "max": 250
+  },
+  {
+    "id": 12,
+    "type": "radio",
+    "label": "Do you smoke?",
+    "key": "smoker",
+    "required": true,
+    "options": [
+      {
+        "label": "Yes",
+        "value": "yes"
+      },
+      {
+        "label": "No",
+        "value": "no"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "type": "number",
+    "label": "Cigarettes Per Day",
+    "key": "cigarettesPerDay",
+    "placeholder": "Enter cigarettes per day",
+    "required": true,
+    "min": 1,
+    "max": 50,
+    "visibleWhen": {
+      "questionId": 12,
+      "value": "yes"
+    }
+  },
+  {
+    "id": 14,
+    "type": "checkbox",
+    "label": "Preferred Contact Method",
+    "key": "preferredContactMethod",
+    "required": true,
+    "minSelection": 1,
+    "maxSelection": 2,
+    "options": [
+      {
+        "label": "Phone",
+        "value": "phone"
+      },
+      {
+        "label": "Email",
+        "value": "email"
+      },
+      {
+        "label": "SMS",
+        "value": "sms"
+      },
+      {
+        "label": "WhatsApp",
+        "value": "whatsapp"
+      },
+      {
+        "label": "Other",
+        "value": "other"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "type": "text",
+    "label": "Emergency Contact Name",
+    "key": "emergencyContactName",
+    "placeholder": "Enter emergency contact name",
+    "required": true,
+    "minLength": 3,
+    "maxLength": 50,
+    "regexPattern": "^[A-Za-z ]+$"
+  },
+  {
+    "id": 16,
+    "type": "dropdown",
+    "label": "Relationship with Emergency Contact",
+    "key": "emergencyRelationship",
+    "required": true,
+    "options": [
+      {
+        "label": "Father",
+        "value": "father"
+      },
+      {
+        "label": "Mother",
+        "value": "mother"
+      },
+      {
+        "label": "Spouse",
+        "value": "spouse"
+      },
+      {
+        "label": "Sibling",
+        "value": "sibling"
+      },
+      {
+        "label": "Friend",
+        "value": "friend"
+      },
+      {
+        "label": "Other",
+        "value": "other"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "type": "text",
+    "label": "Please Specify Other Contact Method",
+    "key": "otherContactMethod",
+    "placeholder": "Enter other contact method",
+    "required": true,
+    "minLength": 3,
+    "maxLength": 50,
+    "visibleWhen": {
+      "questionId": 14,
+      "value": "other"
+    }
+  }
+]
