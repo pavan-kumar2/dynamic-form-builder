@@ -1,1 +1,194 @@
-<app-dynamic-forms></app-dynamic-forms>
+<div class="form-field">
+
+    @switch (field.type) {
+
+    @case ('text') {
+    <label [for]="field.key">
+        {{ field.label }}
+
+        @if (field.required) {
+        <span class="required">*</span>
+        }
+    </label>
+
+    <input [id]="field.key" type="text" [formControl]="control" [placeholder]="field.placeholder || ''" />
+    }
+
+    @case ('number') {
+    <label [for]="field.key">
+        {{ field.label }}
+
+        @if (field.required) {
+        <span class="required">*</span>
+        }
+    </label>
+
+    <input [id]="field.key" type="number" [formControl]="control" [placeholder]="field.placeholder || ''" />
+    }
+
+    @case ('textarea') {
+    <label [for]="field.key">
+        {{ field.label }}
+
+        @if (field.required) {
+        <span class="required">*</span>
+        }
+    </label>
+
+    <textarea [id]="field.key" [formControl]="control" [placeholder]="field.placeholder || ''" rows="4"></textarea>
+    }
+
+    @case ('dropdown') {
+    <label [for]="field.key">
+        {{ field.label }}
+
+        @if (field.required) {
+        <span class="required">*</span>
+        }
+    </label>
+
+    <select [id]="field.key" [formControl]="control">
+        <option value="">
+            Select {{ field.label }}
+        </option>
+
+        @for (option of field.options ?? []; track option.value) {
+        <option [value]="option.value">
+            {{ option.label }}
+        </option>
+        }
+    </select>
+    }
+
+    @case ('radio') {
+    <fieldset>
+
+        <legend>
+            {{ field.label }}
+
+            @if (field.required) {
+            <span class="required">*</span>
+            }
+        </legend>
+
+        <div class="options">
+
+            @for (option of field.options ?? []; track option.value) {
+
+            <label class="option">
+
+                <input type="radio" [name]="field.key" [value]="option.value" [formControl]="control" />
+
+                {{ option.label }}
+
+            </label>
+
+            }
+
+        </div>
+
+    </fieldset>
+    }
+
+    @case ('checkbox') {
+    <fieldset>
+
+        <legend>
+            {{ field.label }}
+
+            @if (field.required) {
+            <span class="required">*</span>
+            }
+        </legend>
+
+        <div class="options">
+
+            @for (option of field.options ?? []; track option.value) {
+
+            <label class="option">
+
+                <input type="checkbox" [checked]="isChecked(option.value)" (change)="
+                  onCheckboxChange(
+                    option.value,
+                    $event
+                  )
+                " />
+
+                {{ option.label }}
+
+            </label>
+
+            }
+
+        </div>
+
+    </fieldset>
+    }
+
+    }
+
+    @if (isInvalid) {
+
+    <div class="error">
+
+        @if (control.hasError('required')) {
+        <span>
+            {{ field.label }} is required.
+        </span>
+        }
+
+        @if (control.hasError('minlength')) {
+        <span>
+            Minimum
+            {{ field.minLength }}
+            characters required.
+        </span>
+        }
+
+        @if (control.hasError('maxlength')) {
+        <span>
+            Maximum
+            {{ field.maxLength }}
+            characters allowed.
+        </span>
+        }
+
+        @if (control.hasError('pattern')) {
+        <span>
+            Please enter a valid {{ field.label }}.
+        </span>
+        }
+
+        @if (control.hasError('min')) {
+        <span>
+            Minimum value is {{ field.min }}.
+        </span>
+        }
+
+        @if (control.hasError('max')) {
+        <span>
+            Maximum value is {{ field.max }}.
+        </span>
+        }
+
+        @if (control.hasError('minSelection')) {
+        <span>
+            Select at least
+            {{ field.minSelection }}
+            option(s).
+        </span>
+        }
+
+        @if (control.hasError('maxSelection')) {
+        <span>
+            Select maximum
+            {{ field.maxSelection }}
+            option(s).
+        </span>
+        }
+
+    </div>
+
+    }
+
+</div>

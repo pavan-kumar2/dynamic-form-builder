@@ -1,1 +1,31 @@
-<app-dynamic-forms></app-dynamic-forms>
+<main class="page">
+  <section class="form-card">
+    <div class="heading">
+      <h1>Dynamic Form Builder</h1>
+    </div>
+
+    @if (fields.length) {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @for (field of fields; track field.id) {
+      @if (isVisible(field)) {
+      <app-dynamic-forms [field]="field" [control]="getControl(field.key)" />
+      }
+      }
+
+      <div class="actions">
+        <button type="submit" [disabled]="form.invalid">Submit form</button>
+        <button type="button" class="secondary" (click)="reset()">Reset</button>
+      </div>
+    </form>
+    } @else {
+    <p class="loading">Loading form…</p>
+    }
+  </section>
+
+  @if (submittedData) {
+  <section class="result-card">
+    <h2>Submitted form data</h2>
+    <pre>{{ submittedData | json }}</pre>
+  </section>
+  }
+</main>
